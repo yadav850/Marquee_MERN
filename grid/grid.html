@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.container{
+    width:80%;
+    margin:20px auto;
+    height:500px;
+
+    display:grid;
+
+    grid-template-columns: 1fr 2fr 2fr;
+    grid-template-rows: 80px 180px 180px 60px;
+
+    grid-template-areas:
+        "header  header   header"
+        "sidebar content1 content1"
+        "sidebar content2 content3"
+        "footer  footer   footer";
+
+    gap:10px;
+}
+
+.header{
+    grid-area:header;
+    background:gold;
+    text-align:center;
+    line-height:80px;
+}
+
+.sidebar{
+    grid-area:sidebar;
+    background:orange;
+    text-align:center;
+    line-height:360px;
+}
+
+.content1{
+    grid-area:content1;
+    background:red;
+    color:white;
+    text-align:center;
+    line-height:180px;
+}
+
+.content2{
+    grid-area:content2;
+    background:violet;
+    text-align:center;
+    line-height:180px;
+}
+
+.content3{
+    grid-area:content3;
+    background:magenta;
+    color:white;
+    text-align:center;
+    line-height:180px;
+}
+
+.footer{
+    grid-area:footer;
+    background:gold;
+    text-align:center;
+    line-height:60px;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">HEADER</header>
+    <aside class="sidebar">SIDEBAR</aside>
+    <section class="content1">CONTENT 1</section>
+    <section class="content2">CONTENT 2</section>
+    <section class="content3">CONTENT 3</section>
+    <footer class="footer">FOOTER</footer>
+</div>
+
+</body>
+</html>
