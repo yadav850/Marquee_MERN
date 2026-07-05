@@ -1,0 +1,31 @@
+let isAdminOrNot = false;
+checkEvenOdd(52);
+checkIsAdminOrNot(true);
+candidateCanVote(12);
+
+function checkEvenOdd(value){
+    if(value%2==0){
+        console.log(`${value} is EVEN`);
+    }
+    else{
+        console.log(`${value} is ODD`);
+    }
+}
+function checkIsAdminOrNot(value){
+    if(value === true){
+        console.log(`User is Admin`);
+    }
+    else{
+        console.log(`Not Admin`);
+    }
+}
+
+function candidateCanVote(age){
+    if(age > 18 && age<90){
+        console.log(`can vote`);
+    }
+    else{
+        console.log(`not eligible for vote`);
+    }
+
+}

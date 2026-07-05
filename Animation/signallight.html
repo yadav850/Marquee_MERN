@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Light Animation</title>
+
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+        }
+
+        .traffic-light{
+            width: 100px;
+            background: black;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .light{
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 10px auto;
+            opacity: 0.3;
+        }
+
+        .red{
+            background: red;
+            animation: redLight 2s infinite;
+        }
+
+        .yellow{
+            background: yellow;
+            animation: yellowLight 2s infinite;
+        }
+
+        .green{
+            background: green;
+            animation: greenLight 2s infinite;
+        }
+
+        /*@keyframes redLight {
+            0%, 33% {
+                opacity: 1;
+                box-shadow: 0 0 20px red;
+            }
+            34%, 100% {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes yellowLight {
+            0%, 33% {
+                opacity: 0.3;
+            }
+            34%, 66% {
+                opacity: 1;
+                box-shadow: 0 0 20px yellow;
+            }
+            67%, 100% {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes greenLight {
+            0%, 66% {
+                opacity: 0.3;
+            }
+            67%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 20px green;
+            }
+    }*/
+    @keyframes redLight {
+     
+    }
+    @keyframes yellowLight {
+        
+    }
+    @keyframes greenLight{
+
+    }
+    
+    </style>
+</head>
+<body>
+
+    <div class="traffic-light">
+        <div class="light red"></div>
+        <div class="light yellow"></div>
+        <div class="light green"></div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+debugger;
+console.log("Global Execution Context starts");
+
+var globalVariable = "I am a golbal variable";
+
+console.log(golbalVariable);
+console.log(globalFunction);
+
+console.log("Global Execution Context ends");
+
+var globalFunction = function (){
+    console.log("Inside global function");
+};
+globalFunction();

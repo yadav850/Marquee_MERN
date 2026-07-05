@@ -1,0 +1,16 @@
+debugger;
+x=30;
+console.log(`value if x 1 is ${x}`);
+
+console.log(`value of y is ${y}`);
+var y=12;
+// console.log(`value of y is ${y}`);
+
+var x=10;
+console.log(`value of x 2 is ${x}`);
+
+// memory phase
+// x=undefined
+
+// Execution phase
+// x=30
