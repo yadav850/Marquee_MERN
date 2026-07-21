@@ -133,11 +133,8 @@ const students = [
 
 //1. write a function named (BasicStudentDetails) that create a new Arrays of object
 //{name,mail,phone}
-/**
- * This function is used to create template based on the current object
- * @param {*} value 
- * @returns number
- */
+
+
 function BasicStudentDetails(value){
     return{
         name: value.name,
@@ -148,8 +145,6 @@ function BasicStudentDetails(value){
 const modifiedStudents = students.map((student) =>
 BasicStudentDetails(student));
 console.log(modifiedStudents);
-
-
 //write a program to get the total marks using reduce() method 
 //and then get the percentage
 
