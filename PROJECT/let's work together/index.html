@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Let's Work Together Contact Form</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <form id="contactForm">
+        <!-- Header Section -->
+        <div class="header-wrapper">
+          <h1 class="title">
+            Let's Work <br />
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJsA17-mW7mePMxFhzLL63Ox3NHN86iV3roYKHIrgfFwijvH8O1hMjpW4&s=10"
+              alt="Avatar"
+              class="avatar"
+            />
+            Together
+          </h1>
+        </div>
+
+        <!-- Name Input -->
+        <div class="form-row">
+          <span class="label">Name</span>
+          <input
+            type="text"
+            class="input-field"
+            placeholder="Chuck Norris"
+            required
+          />
+        </div>
+
+        <!-- Email Input -->
+        <div class="form-row">
+          <span class="label">Email</span>
+          <input
+            type="email"
+            class="input-field"
+            placeholder="Walker@Texas-Ranger.com"
+            required
+          />
+        </div>
+
+        <!-- Phone Input -->
+        <div class="form-row">
+          <span class="label">Phone</span>
+          <input type="tel" class="input-field" placeholder="XX XX XX XX XX" />
+        </div>
+
+        <!-- Interest Selection (Chips) -->
+        <div class="form-row">
+          <span class="label">Interest</span>
+          <div class="chips-container">
+            <button type="button" class="chip active" data-value="design">
+              Design
+            </button>
+            <button type="button" class="chip" data-value="webflow">
+              Webflow Development
+            </button>
+            <button type="button" class="chip" data-value="full-package">
+              Full Package
+            </button>
+          </div>
+          <!-- Hidden input to store chosen interest for form submission -->
+          <input
+            type="hidden"
+            id="selectedInterest"
+            name="interest"
+            value="design"
+          />
+        </div>
+
+        <!-- Message Input -->
+        <div class="form-row">
+          <span class="label">Message</span>
+          <input
+            type="text"
+            class="input-field"
+            placeholder="Give us a short project brief, deadline, budget, etc."
+          />
+        </div>
+
+        <!-- Action Button to Trigger Browser Validation Alert -->
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const chips = document.querySelectorAll(".chip");
+        const hiddenInput = document.getElementById("selectedInterest");
+        const form = document.getElementById("contactForm");
+
+        // Chip selection functionality
+        chips.forEach((chip) => {
+          chip.addEventListener("click", function () {
+            // Remove active state from all chips
+            chips.forEach((c) => c.classList.remove("active"));
+
+            // Add active state to clicked chip
+            this.classList.add("active");
+
+            // Save selection to hidden input field
+            hiddenInput.value = this.getAttribute("data-value");
+          });
+        });
+
+        // Form Submit Interception
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert(
+            "Form submitted successfully with interest: " + hiddenInput.value,
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

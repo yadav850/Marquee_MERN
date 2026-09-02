@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House & River Puzzle</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>🏠 House & River Puzzle</h1>
+    <p class="instruction">
+        Drag all 9 pieces into the correct position.
+    </p>
+
+    <div class="game">
+
+        <!-- Puzzle Board -->
+        <div class="board" id="board">
+
+            <div class="target target-1"></div>
+            <div class="target target-2"></div>
+            <div class="target target-3"></div>
+
+            <div class="target target-4"></div>
+            <div class="target target-5"></div>
+            <div class="target target-6"></div>
+
+            <div class="target target-7"></div>
+            <div class="target target-8"></div>
+            <div class="target target-9"></div>
+
+        </div>
+
+
+        <!-- Puzzle Pieces -->
+        <div class="pieces" id="pieces">
+
+            <img
+                src="C:\Users\MANISH KUMAR YADAV\Marquee_MERN\PROJECT\PUZZLE_PROJECT\piece-1.png"
+                class="piece"
+                id="piece-1"
+                draggable="true"
+                data-piece="1"
+            >
+
+            <img
+                src="images/piece-2.png"
+                class="piece"
+                id="piece-2"
+                draggable="true"
+                data-piece="2"
+            >
+
+            <img
+                src="images/piece-3.png"
+                class="piece"
+                id="piece-3"
+                draggable="true"
+                data-piece="3"
+            >
+
+            <img
+                src="images/piece-4.png"
+                class="piece"
+                id="piece-4"
+                draggable="true"
+                data-piece="4"
+            >
+
+            <img
+                src="images/piece-5.png"
+                class="piece"
+                id="piece-5"
+                draggable="true"
+                data-piece="5"
+            >
+
+            <img
+                src="images/piece-6.png"
+                class="piece"
+                id="piece-6"
+                draggable="true"
+                data-piece="6"
+            >
+
+            <img
+                src="images/piece-7.png"
+                class="piece"
+                id="piece-7"
+                draggable="true"
+                data-piece="7"
+            >
+
+            <img
+                src="images/piece-8.png"
+                class="piece"
+                id="piece-8"
+                draggable="true"
+                data-piece="8"
+            >
+
+            <img
+                src="images/piece-9.png"
+                class="piece"
+                id="piece-9"
+                draggable="true"
+                data-piece="9"
+            >
+
+        </div>
+
+    </div>
+
+
+    <p id="message"></p>
+
+    <button id="reset">
+        Reset Puzzle
+    </button>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

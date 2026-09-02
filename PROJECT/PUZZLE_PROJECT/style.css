@@ -1,0 +1,291 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    text-align: center;
+
+    background: #d8b07a;
+
+    padding: 30px;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.instruction {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* Main game */
+
+.game {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    gap: 30px;
+}
+
+
+/* =========================
+   PUZZLE BOARD
+   ========================= */
+
+.board {
+
+    width: 600px;
+
+    height: 545px;
+
+    position: relative;
+
+    background-image:
+        url("images/complete-image.png");
+
+    background-size: 100% 100%;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    border: 6px solid #5a351c;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   TARGET POSITIONS
+   ========================= */
+
+.target {
+
+    position: absolute;
+
+    width: 33.3333%;
+
+    height: 33.3333%;
+}
+
+
+/* First row */
+
+.target-1 {
+    left: 0%;
+    top: 0%;
+}
+
+.target-2 {
+    left: 33.3333%;
+    top: 0%;
+}
+
+.target-3 {
+    left: 66.6666%;
+    top: 0%;
+}
+
+
+/* Second row */
+
+.target-4 {
+    left: 0%;
+    top: 33.3333%;
+}
+
+.target-5 {
+    left: 33.3333%;
+    top: 33.3333%;
+}
+
+.target-6 {
+    left: 66.6666%;
+    top: 33.3333%;
+}
+
+
+/* Third row */
+
+.target-7 {
+    left: 0%;
+    top: 66.6666%;
+}
+
+.target-8 {
+    left: 33.3333%;
+    top: 66.6666%;
+}
+
+.target-9 {
+    left: 66.6666%;
+    top: 66.6666%;
+}
+
+
+/* =========================
+   PUZZLE PIECES
+   ========================= */
+
+.pieces {
+
+    width: 310px;
+
+    min-height: 545px;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+
+    padding: 10px;
+
+    background: #8b5a2b;
+
+    border: 5px solid #5a351c;
+
+    border-radius: 12px;
+}
+
+
+.piece {
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    cursor: grab;
+
+    border: 2px solid white;
+
+    border-radius: 5px;
+
+    user-select: none;
+}
+
+
+.piece:active {
+    cursor: grabbing;
+}
+
+
+/* =========================
+   AFTER PIECE IS PLACED
+   ========================= */
+
+.piece.placed {
+
+    position: absolute;
+
+    width: 33.3333%;
+
+    height: 33.3333%;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 0;
+
+    object-fit: cover;
+
+    cursor: default;
+
+    z-index: 5;
+}
+
+
+/* =========================
+   MESSAGE
+   ========================= */
+
+#message {
+
+    min-height: 30px;
+
+    margin: 20px 0 10px;
+
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   RESET BUTTON
+   ========================= */
+
+#reset {
+
+    padding: 12px 25px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #1769aa;
+
+    color: white;
+
+    font-size: 17px;
+
+    cursor: pointer;
+}
+
+
+#reset:hover {
+
+    background: #0d4f82;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 950px) {
+
+    .game {
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+
+    .board {
+
+        width: 90vw;
+
+        height: auto;
+
+        aspect-ratio: 600 / 545;
+    }
+
+
+    .pieces {
+
+        width: 90vw;
+
+        min-height: auto;
+    }
+
+}

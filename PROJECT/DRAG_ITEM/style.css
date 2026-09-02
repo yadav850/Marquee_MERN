@@ -1,0 +1,44 @@
+      .items {
+        width: 60%;
+        height: 50px;
+        margin: 0 auto;
+        border-radius: 20px;
+        display: flex;
+        
+        justify-content: center;
+        align-items: center;
+        font-weight: 800;
+      }
+      .items-1 {
+        background-color: salmon;
+        width: 100px;
+      }
+
+      .items-2 {
+        background-color: rgb(12, 223, 139);
+        width: 100px;
+      }
+      #container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(500px, 1fr));
+        gap: 2rem;
+        grid-auto-rows: 500px;
+      }
+      .containers {
+        padding: 1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+      }
+      .containers:nth-child(1) {
+        background-color: rgb(202, 207, 207);
+      }
+      .containers:nth-child(2) {
+        background-color: azure;
+      }
+      .dragging {
+        opacity: 0.5;
+        border: 2px solid red;
+      }
+    

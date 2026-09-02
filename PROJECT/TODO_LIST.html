@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="shortcut icon"
+      href="https://cdn-icons-png.flaticon.com/512/8019/8019152.png"
+      type="image/x-icon"
+    />
+
+    <title>Todo List</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #eef2ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      #todo-container {
+        width: 70vw;
+        min-height: 80vh;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Header */
+
+      header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        background: #4f46e5;
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+      }
+
+      header img {
+        background: white;
+        padding: 6px;
+        border-radius: 50%;
+      }
+
+      /* Input */
+
+      .input-container {
+        display: flex;
+        gap: 12px;
+        margin: 25px 0;
+      }
+
+      #input-box {
+        flex: 1;
+        padding: 12px 15px;
+        border: 2px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      #input-box:focus {
+        border-color: #4f46e5;
+      }
+
+      #add-btn {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      #add-btn:hover {
+        background: #3730a3;
+      }
+
+      /* Todo List */
+
+      ul {
+        list-style: none;
+      }
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        background: #f8fafc;
+        padding: 14px 18px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      .complete-btn,
+      .remove-btn {
+        border: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 14px;
+      }
+
+      .complete-btn {
+        background: #16a34a;
+      }
+
+      .complete-btn:hover {
+        background: #15803d;
+      }
+
+      .remove-btn {
+        background: #dc2626;
+      }
+
+      .remove-btn:hover {
+        background: #b91c1c;
+      }
+
+      .completed-task {
+        text-decoration: line-through;
+        color: gray;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="todo-container">
+      <header>
+        <h2>My Todo List</h2>
+
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/8019/8019152.png"
+          width="50"
+          height="50"
+          alt=""
+        />
+      </header>
+
+      <!-- Input Container -->
+      <div class="input-container">
+        <input type="text" id="input-box" placeholder="Enter a new task..." />
+
+        <button id="add-btn">+ Add Item</button>
+      </div>
+
+      <ul id="list">
+        <!--
+        <li>
+          <span>Practice CSS Flexbox</span>
+
+          <div class="btn-group">
+            <button class="complete-btn">Complete</button>
+            <button class="remove-btn">Remove</button>
+          </div>
+        </li>
+
+        <li>
+          <span class="completed">Build Todo App</span>
+
+          <div class="btn-group">
+            <button class="complete-btn">Completed</button>
+            <button class="remove-btn">Remove</button>
+          </div>
+        </li> -->
+      </ul>
+    </div>
+    <script>
+      // Select elements
+      const inputBox = document.getElementById("input-box");
+      const addBtn = document.getElementById("add-btn");
+      const list = document.getElementById("list");
+
+      // Add Task
+      addBtn.addEventListener("click", function () {
+        if (inputBox.value.trim() === "") {
+          alert("Please enter a task!");
+          return;
+        }
+
+        // Create elements
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        const btnGroup = document.createElement("div");
+        const completeBtn = document.createElement("button");
+        const removeBtn = document.createElement("button");
+
+        // Set text
+        span.innerText = inputBox.value;
+        completeBtn.innerText = "Complete";
+        removeBtn.innerText = "Remove";
+
+        // Add classes
+        btnGroup.classList.add("btn-group");
+        completeBtn.classList.add("complete-btn");
+        removeBtn.classList.add("remove-btn");
+
+        // Set attributes
+        completeBtn.setAttribute("type", "button");
+        removeBtn.setAttribute("type", "button");
+
+        // Append elements
+        btnGroup.append(completeBtn, removeBtn);
+        li.append(span, btnGroup);
+        list.append(li);
+
+        // Complete task
+        completeBtn.addEventListener("click", function () {
+          span.classList.add("completed-task");
+          completeBtn.innerText = "Completed";
+          completeBtn.disabled = true;
+        });
+
+        // Remove task
+        removeBtn.addEventListener("click", function () {
+          list.removeChild(li);
+        });
+
+        inputBox.value = "";
+        inputBox.focus();
+      });
+      inputBox.addEventListener("keypress", function (event) {
+        if (event.key === "Enter") {
+          addBtn.click();
+        }
+      });
+    </script>
+  </body>
+</html>

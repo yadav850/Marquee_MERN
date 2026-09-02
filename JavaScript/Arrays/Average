@@ -1,0 +1,5 @@
+let prices = [250,645,300,900,50];
+let sum = 0;
+for(let val of prices){
+
+}
